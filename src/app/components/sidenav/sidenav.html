@@ -1,0 +1,58 @@
+<aside class="sidenav" data-theme="dark" aria-label="Main navigation">
+  <div class="sidenav__brand">
+    <span class="sidenav__mark" aria-hidden="true">
+      <app-icon name="sparkles" size="sm" />
+    </span>
+    <span class="sidenav__title">{{ brand() }}</span>
+  </div>
+
+  <nav class="sidenav__nav">
+    <ul class="menu">
+      @for (item of items(); track item.path) {
+        <li>
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            #rla="routerLinkActive"
+            [attr.aria-current]="rla.isActive ? 'page' : null"
+          >
+            <app-icon [name]="item.icon" size="sm" />
+            {{ item.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    @if (accountItems().length) {
+      <p class="menu-title sidenav__section">Account pages</p>
+      <ul class="menu">
+        @for (item of accountItems(); track item.path) {
+          <li>
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }"
+              #rlaAccount="routerLinkActive"
+              [attr.aria-current]="rlaAccount.isActive ? 'page' : null"
+            >
+              <app-icon [name]="item.icon" size="sm" />
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </nav>
+
+  <div class="sidenav__footer">
+    <a
+      class="btn sidenav__cta btn-block"
+      href="https://poppyui.com"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Explore PoppyUI
+    </a>
+  </div>
+</aside>

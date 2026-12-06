@@ -1,0 +1,62 @@
+<article class="card projects">
+  <div class="card-body projects__header">
+    <div>
+      <h2 class="card-title">{{ title() }}</h2>
+      <p class="projects__caption">
+        <span class="badge badge-success">{{ caption() }}</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="table-wrap" role="region" aria-label="Projects" tabindex="0">
+    <table class="table table-hover projects__table">
+      <thead>
+        <tr>
+          <th scope="col">Companies</th>
+          <th scope="col">Members</th>
+          <th scope="col">Budget</th>
+          <th scope="col">Completion</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.company) {
+          <tr>
+            <td>
+              <div class="projects__company">
+                <span
+                  class="projects__logo"
+                  [attr.data-tone]="row.logoTone"
+                  aria-hidden="true"
+                  >{{ row.logo }}</span
+                >
+                <span>{{ row.company }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="avatar-group" role="group" [attr.aria-label]="row.company + ' members'">
+                @for (member of row.members; track member.label) {
+                  <app-user-avatar
+                    [initials]="member.initials"
+                    [label]="member.label"
+                    size="sm"
+                  />
+                }
+              </div>
+            </td>
+            <td>{{ row.budget }}</td>
+            <td>
+              <div class="projects__completion">
+                <span>{{ row.completion }}%</span>
+                <app-progress-bar
+                  [value]="row.completion"
+                  [tone]="row.progressTone"
+                  [label]="row.company + ' completion ' + row.completion + '%'"
+                />
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</article>

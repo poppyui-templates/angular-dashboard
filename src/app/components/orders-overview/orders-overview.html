@@ -1,0 +1,26 @@
+<article class="card orders">
+  <div class="card-body">
+    <div class="orders__header">
+      <h2 class="card-title">{{ title() }}</h2>
+      <p class="orders__caption">
+        <span class="badge badge-success">{{ caption() }}</span>
+      </p>
+    </div>
+
+    <ul class="timeline timeline-vertical timeline-compact timeline-snap-icon orders__timeline">
+      @for (event of events(); track event.title + event.time) {
+        <li>
+          <div class="timeline-middle">
+            <span class="orders__marker" [attr.data-tone]="event.tone" aria-hidden="true">
+              <app-icon [name]="event.icon" size="xs" />
+            </span>
+          </div>
+          <div class="timeline-end">
+            <p class="orders__event-title">{{ event.title }}</p>
+            <p class="orders__event-time">{{ event.time }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</article>

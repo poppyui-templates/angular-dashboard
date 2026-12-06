@@ -1,0 +1,42 @@
+<article class="card chart-card" [attr.data-tone]="tone()">
+  <div class="chart-card__panel" aria-hidden="true">
+    @if (kind() === 'bar') {
+      <div class="chart-card__bars">
+        @for (bar of bars(); track bar.label + $index) {
+          <div class="chart-card__bar-col">
+            <span class="chart-card__bar" [style.block-size]="bar.height"></span>
+            <span class="chart-card__tick">{{ bar.label }}</span>
+          </div>
+        }
+      </div>
+    } @else {
+      <svg class="chart-card__svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polygon [attr.points]="areaPoints()" class="chart-card__area"></polygon>
+        <polyline [attr.points]="linePoints()" class="chart-card__line"></polyline>
+      </svg>
+      <div class="chart-card__axis">
+        @for (label of labels(); track label + $index) {
+          <span>{{ label }}</span>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="card-body chart-card__body">
+    <h2 class="card-title">{{ title() }}</h2>
+    @if (subtitle()) {
+      <p class="chart-card__subtitle">{{ subtitle() }}</p>
+    }
+    <div class="chart-card__meta">
+      @if (footer()) {
+        <span>{{ footer() }}</span>
+      }
+      @if (updated()) {
+        <span class="chart-card__updated">
+          <app-icon name="clock" size="xs" />
+          {{ updated() }}
+        </span>
+      }
+    </div>
+  </div>
+</article>

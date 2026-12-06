@@ -1,59 +1,47 @@
-# AngularDashboard
+# PoppyUI Angular Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+Demo admin template built with **Angular** + **[@poppyui/core](https://www.npmjs.com/package/@poppyui/core)** + **[@poppyui/icons](https://www.npmjs.com/package/@poppyui/icons)**.
 
-## Development server
+Atomic layout:
 
-To start a local development server, run:
-
-```bash
-ng serve
+```text
+src/app/
+  atoms/        # icon, avatar, progress, search
+  components/   # sidenav, topbar, stat/chart cards, tables, timeline
+  pages/        # dashboard page (shell + content)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Develop
 
 ```bash
-ng generate component component-name
+pnpm install
+pnpm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open http://localhost:4200/
+
+## Build
 
 ```bash
-ng generate --help
+pnpm build          # production, base href /
+pnpm build:gh       # GitHub Pages, base href /angular-dashboard/
 ```
 
-## Building
+## GitHub Pages
 
-To build the project run:
+1. Create a GitHub repo named **`angular-dashboard`** (or change `baseHref` in `angular.json` → `github-pages` to match your repo name).
+2. Push this project to `main` (or `master`).
+3. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+4. The workflow `.github/workflows/deploy-github-pages.yml` builds with `pnpm build:gh` and deploys.
 
-```bash
-ng build
-```
+Site URL will be:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+`https://<user>.github.io/angular-dashboard/`
 
-## Running unit tests
+If the repo name differs, update `projects.angular-dashboard.architect.build.configurations.github-pages.baseHref` in `angular.json`.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Stack
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Angular 22 (standalone, signals, lazy page route)
+- PoppyUI CSS classes (`menu`, `card`, `table`, `progress`, `avatar`, `breadcrumbs`, `timeline`, `btn`, `input`, …)
+- Pure SVG charts (no chart library)

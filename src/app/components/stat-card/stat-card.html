@@ -1,0 +1,18 @@
+<article class="card stat-card" [attr.data-tone]="tone()">
+  <div class="stat-card__icon" aria-hidden="true">
+    <app-icon [name]="icon()" size="sm" />
+  </div>
+  <div class="card-body stat-card__body">
+    <p class="stat-title">{{ title() }}</p>
+    <p class="stat-value">{{ value() }}</p>
+    @if (hint()) {
+      <p
+        class="stat-desc"
+        [class.stat-desc--up]="hint().startsWith('+')"
+        [class.stat-desc--down]="hint().startsWith('-')"
+      >
+        {{ hint() }}
+      </p>
+    }
+  </div>
+</article>

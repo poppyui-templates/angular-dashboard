@@ -184,6 +184,12 @@ importers:
       '@angular/router':
         specifier: ^22.2.0
         version: 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2)
+      '@poppyui/core':
+        specifier: 0.8.0
+        version: 0.8.0
+      '@poppyui/icons':
+        specifier: 0.2.0
+        version: 0.2.0
       rxjs:
         specifier: ~7.8.0
         version: 7.8.2
@@ -1240,6 +1246,14 @@ packages:
   '@parcel/watcher@2.6.0':
     resolution: {integrity: sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==}
     engines: {node: '>= 10.0.0'}
+
+  '@poppyui/core@0.8.0':
+    resolution: {integrity: sha512-rIOHx/qFnyMZb7dcchwgmkxgiZQOFz8TCRgx4doOCy2ksBtWXy11JYnMWbmbFb4Cac3hPetXyCSXx0BUqvMFUQ==}
+
+  '@poppyui/icons@0.2.0':
+    resolution: {integrity: sha512-rc/CiPpX1Bx+yL7NKw2cfoe1/xJbLGwBvGmPWciJp9QfW6kZLJskIyL5rLqwF56nnyE7Go3/RD/09PO75f24VA==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     resolution: {integrity: sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==}
@@ -3327,6 +3341,10 @@ snapshots:
       '@parcel/watcher-linux-x64-musl': 2.6.0
       '@parcel/watcher-win32-arm64': 2.6.0
       '@parcel/watcher-win32-x64': 2.6.0
+
+  '@poppyui/core@0.8.0': {}
+
+  '@poppyui/icons@0.2.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     optional: true

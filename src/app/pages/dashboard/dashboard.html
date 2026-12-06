@@ -1,0 +1,94 @@
+<div class="app-shell dashboard">
+  <app-sidenav
+    class="dashboard__sidenav"
+    brand="PoppyUI Dashboard"
+    [items]="navItems"
+    [accountItems]="accountItems"
+  />
+
+  <div class="dashboard__main">
+    <app-topbar title="Dashboard" (menuToggle)="openMobileNav()" />
+
+    <main class="dashboard__content">
+      <section class="dashboard__stats" aria-label="Key metrics">
+        @for (stat of stats; track stat.title) {
+          <app-stat-card
+            [title]="stat.title"
+            [value]="stat.value"
+            [hint]="stat.hint"
+            [icon]="stat.iconName"
+            [tone]="stat.tone"
+          />
+        }
+      </section>
+
+      <section class="dashboard__charts" aria-label="Charts">
+        <app-chart-card
+          title="Website Views"
+          subtitle="Last Campaign Performance"
+          footer="campaign sent 2 days ago"
+          updated="updated 4 min ago"
+          kind="bar"
+          tone="primary"
+          [labels]="['M', 'T', 'W', 'T', 'F', 'S', 'S']"
+          [values]="[50, 20, 10, 22, 50, 10, 40]"
+        />
+        <app-chart-card
+          title="Daily Sales"
+          subtitle="(+15%) increase in today sales."
+          footer="updated 4 min ago"
+          updated="updated 4 min ago"
+          kind="line"
+          tone="success"
+          [labels]="['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']"
+          [values]="[50, 40, 300, 220, 500, 250, 400, 230, 500]"
+        />
+        <app-chart-card
+          title="Completed Tasks"
+          subtitle="Last Campaign Performance"
+          footer="just updated"
+          updated="updated 4 min ago"
+          kind="line"
+          tone="neutral"
+          [labels]="['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']"
+          [values]="[50, 40, 300, 220, 500, 250, 400, 230, 500]"
+        />
+      </section>
+
+      <section class="dashboard__lower" aria-label="Projects and orders">
+        <app-projects-table [rows]="projects" />
+        <app-orders-overview [events]="orders" />
+      </section>
+    </main>
+  </div>
+</div>
+
+@if (mobileNavOpen()) {
+  <div class="dashboard__scrim" (click)="closeMobileNav()">
+    <div
+      class="dashboard__sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Navigation"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="dashboard__sheet-head" data-theme="dark">
+        <strong>Menu</strong>
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm"
+          aria-label="Close navigation"
+          (click)="closeMobileNav()"
+        >
+          <app-icon name="x" size="sm" />
+        </button>
+      </div>
+      <app-sidenav
+        brand="PoppyUI Dashboard"
+        [items]="navItems"
+        [accountItems]="accountItems"
+        [overlay]="true"
+      />
+    </div>
+  </div>
+}

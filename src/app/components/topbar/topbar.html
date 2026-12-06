@@ -1,0 +1,48 @@
+<header class="topbar">
+  <div class="topbar__lead">
+    <button
+      type="button"
+      class="btn btn-ghost btn-sm topbar__menu"
+      aria-label="Open navigation"
+      (click)="menuToggle.emit()"
+    >
+      <app-icon name="menu" size="sm" />
+    </button>
+
+    <div class="topbar__titles">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          @for (crumb of crumbs(); track crumb.label; let last = $last) {
+            <li [attr.aria-current]="last ? 'page' : null">
+              @if (!last && crumb.href) {
+                <a [href]="crumb.href">
+                  @if ($first) {
+                    <app-icon name="home" size="xs" />
+                  }
+                  {{ crumb.label }}
+                </a>
+              } @else {
+                {{ crumb.label }}
+              }
+            </li>
+          }
+        </ol>
+      </nav>
+      <h1 class="topbar__heading">{{ title() }}</h1>
+    </div>
+  </div>
+
+  <div class="topbar__actions">
+    <app-search-field class="topbar__search" />
+
+    <button type="button" class="btn btn-ghost btn-sm" aria-label="Account">
+      <app-icon name="circle-user" size="sm" />
+    </button>
+    <button type="button" class="btn btn-ghost btn-sm" aria-label="Settings">
+      <app-icon name="settings" size="sm" />
+    </button>
+    <button type="button" class="btn btn-ghost btn-sm" aria-label="Notifications">
+      <app-icon name="bell" size="sm" />
+    </button>
+  </div>
+</header>
