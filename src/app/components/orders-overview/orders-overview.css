@@ -27,6 +27,10 @@
   box-shadow: var(--shadow-md);
 }
 
+.orders__marker .icon {
+  --icon-size: 1rem;
+}
+
 .orders__marker[data-tone='success'] {
   background: var(--color-success);
 }

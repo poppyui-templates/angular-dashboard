@@ -23,6 +23,10 @@
   background: linear-gradient(195deg, oklch(35% 0.02 260), oklch(18% 0.02 260));
 }
 
+.stat-card__icon .icon {
+  --icon-size: 1.75rem;
+}
+
 .stat-card[data-tone='primary'] .stat-card__icon {
   background: linear-gradient(
     195deg,
